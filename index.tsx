@@ -49,9 +49,18 @@ const Navbar = () => {
         { name: 'Home', href: '#home' },
         { name: 'Services', href: '#services' },
         { name: 'Projects', href: '#projects' },
-        { name: 'About', href: '#about' },
+        { name: 'About', href: '#reviews' },
         { name: 'Contact', href: '#contact' },
     ];
+
+    const scrollToSection = (e, href) => {
+        e.preventDefault();
+        const element = document.querySelector(href);
+        if (element) {
+            element.scrollIntoView({ behavior: 'smooth' });
+            setIsMobileMenuOpen(false);
+        }
+    };
 
     return (
         <motion.nav 
@@ -61,7 +70,7 @@ const Navbar = () => {
             className={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-dark/90 backdrop-blur-lg border-b border-white/10 py-3 shadow-lg' : 'bg-transparent py-6'}`}
         >
             <div className="container mx-auto px-4 md:px-6 flex justify-between items-center">
-                <a href="#" className="flex items-center gap-2 group">
+                <a href="#home" onClick={(e) => scrollToSection(e, '#home')} className="flex items-center gap-2 group">
                     <div className="bg-gradient-to-tr from-primary to-secondary p-2.5 rounded-xl group-hover:rotate-12 transition-transform duration-300 shadow-lg shadow-primary/20">
                         <Wrench className="text-white w-5 h-5" />
                     </div>
@@ -77,6 +86,7 @@ const Navbar = () => {
                         <a 
                             key={link.name} 
                             href={link.href} 
+                            onClick={(e) => scrollToSection(e, link.href)}
                             className="text-sm font-medium text-slate-300 hover:text-white transition-colors relative group"
                         >
                             {link.name}
@@ -87,7 +97,7 @@ const Navbar = () => {
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                         className="bg-white text-dark px-5 py-2.5 rounded-full font-bold text-sm hover:bg-slate-100 transition-colors flex items-center gap-2 shadow-lg shadow-white/10"
-                        onClick={() => window.location.href='#contact'}
+                        onClick={(e) => scrollToSection(e, '#contact')}
                     >
                         <Phone size={16} className="fill-current" />
                         <span>Book Now</span>
@@ -117,7 +127,7 @@ const Navbar = () => {
                                 <a 
                                     key={link.name} 
                                     href={link.href}
-                                    onClick={() => setIsMobileMenuOpen(false)}
+                                    onClick={(e) => scrollToSection(e, link.href)}
                                     className="text-slate-300 hover:text-white hover:bg-white/5 px-4 py-3 rounded-lg transition-all"
                                 >
                                     {link.name}
@@ -161,6 +171,10 @@ const HeroSlider = () => {
 };
 
 const Hero = () => {
+    const scrollTo = (id) => {
+        document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' });
+    };
+
     return (
         <section id="home" className="relative min-h-screen flex items-center pt-20 overflow-hidden">
             <HeroSlider />
@@ -195,7 +209,8 @@ const Hero = () => {
                         <motion.button 
                             whileHover={{ scale: 1.02 }}
                             whileTap={{ scale: 0.98 }}
-                            className="bg-primary hover:bg-teal-500 text-white px-8 py-4 rounded-xl font-bold text-lg shadow-xl shadow-primary/25 flex items-center justify-center gap-2 transition-all"
+                            onClick={() => scrollTo('#contact')}
+                            className="bg-primary hover:bg-teal-500 text-white px-8 py-4 rounded-xl font-bold text-lg shadow-xl shadow-primary/25 flex items-center justify-center gap-2 transition-all cursor-pointer"
                         >
                             Get A Quote
                             <ArrowRight size={20} />
@@ -203,8 +218,8 @@ const Hero = () => {
                         <motion.button 
                             whileHover={{ scale: 1.02, backgroundColor: "rgba(255,255,255,0.05)" }}
                             whileTap={{ scale: 0.98 }}
-                            className="bg-white/5 backdrop-blur-sm border border-white/10 text-white px-8 py-4 rounded-xl font-semibold text-lg flex items-center justify-center gap-2 transition-all hover:border-white/30"
-                            onClick={() => window.location.href='#projects'}
+                            className="bg-white/5 backdrop-blur-sm border border-white/10 text-white px-8 py-4 rounded-xl font-semibold text-lg flex items-center justify-center gap-2 transition-all hover:border-white/30 cursor-pointer"
+                            onClick={() => scrollTo('#projects')}
                         >
                             View Our Work
                         </motion.button>
@@ -338,7 +353,8 @@ const Services = () => {
                     </div>
                     <motion.button 
                         whileHover={{ x: 5 }}
-                        className="hidden md:flex items-center gap-2 text-white font-semibold border-b border-secondary pb-1"
+                        className="hidden md:flex items-center gap-2 text-white font-semibold border-b border-secondary pb-1 cursor-pointer"
+                        onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
                     >
                         View All Services <ArrowRight size={16} />
                     </motion.button>
